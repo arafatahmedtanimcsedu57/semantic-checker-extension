@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic HTML Test Page - Multiple Issues</title>
+    <meta name="description" content="A test page with various semantic HTML issues for browser extension testing">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .clickable {
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px;
+        }
+        .nav-links {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .nav-links a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: #007bff;
+        }
+        .article-like {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            background: #f9f9f9;
+        }
+        .custom-button {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .hidden-content {
+            display: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <!-- Good: Proper header -->
+    <header>
+        <h1>Semantic HTML Test Page</h1>
+        <p>Testing various semantic issues and good practices</p>
+    </header>
+
+    <!-- BAD: Navigation in div instead of nav -->
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#blog">Blog</a>
+    </div>
+
+    <!-- Missing main element - BAD -->
+    <div class="container">
+        
+        <!-- BAD: Interactive div instead of button -->
+        <div class="clickable" onclick="alert('This should be a button!')">
+            Click Me - I'm a Div!
+        </div>
+
+        <!-- BAD: Multiple H1s -->
+        <h1>Another H1 - This is Bad!</h1>
+
+        <!-- BAD: Skipped heading levels -->
+        <h4>This H4 comes after H1 - Bad hierarchy!</h4>
+
+        <!-- BAD: Article content in div -->
+        <div class="article-like">
+            <h2>This Looks Like an Article</h2>
+            <p>This is a long piece of content that should probably be wrapped in an article element instead of a generic div. It has multiple paragraphs and represents a complete, standalone piece of content.</p>
+            <p>Here's another paragraph that continues the article content. This div contains substantial content that would benefit from semantic markup.</p>
+            <p>And yet another paragraph to make this look more like article content that should be properly marked up.</p>
+        </div>
+
+        <!-- BAD: Section content in div -->
+        <div>
+            <h3>This Should Be a Section</h3>
+            <p>This content represents a distinct section of the page but is wrapped in a generic div instead of a semantic section element.</p>
+        </div>
+
+        <!-- BAD: Images without alt text -->
+        <img src="https://via.placeholder.com/300x200" width="300" height="200">
+        <img src="https://via.placeholder.com/250x150" width="250" height="150">
+
+        <!-- BAD: Figure content in div -->
+        <div>
+            <img src="https://via.placeholder.com/400x300" alt="Sample image" width="400" height="300">
+            <p>This is a caption for the image above - should use figure/figcaption</p>
+        </div>
+
+        <!-- BAD: Form without proper labels -->
+        <form>
+            <h3>Contact Form (with issues)</h3>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <textarea placeholder="Your Message"></textarea>
+            
+            <!-- BAD: Interactive div instead of submit button -->
+            <div class="custom-button" onclick="submitForm()">Submit Form</div>
+        </form>
+
+        <!-- BAD: Address info in div -->
+        <div>
+            <h3>Contact Information</h3>
+            <p>123 Main Street, City, State 12345</p>
+            <p>Phone: (555) 123-4567</p>
+            <p>Email: contact@example.com</p>
+        </div>
+
+        <!-- BAD: Date/time in div -->
+        <div>
+            <p>Published on: January 15, 2024 at 2:30 PM</p>
+            <p>Last updated: 2024-01-20</p>
+        </div>
+
+        <!-- BAD: Table used for layout -->
+        <table>
+            <tr>
+                <td>
+                    <h3>Left Column</h3>
+                    <p>This table is being used for layout purposes instead of tabular data.</p>
+                </td>
+                <td>
+                    <h3>Right Column</h3>
+                    <p>This should use CSS Grid or Flexbox instead.</p>
+                </td>
+            </tr>
+        </table>
+
+        <!-- BAD: Deprecated tags -->
+        <center>
+            <font color="red" size="4">
+                <b>This uses deprecated HTML tags!</b>
+            </font>
+        </center>
+
+        <!-- BAD: Interactive elements nested -->
+        <button onclick="alert('Outer button')">
+            Outer Button
+            <a href="#" onclick="alert('Nested link')">Nested Link (Bad!)</a>
+        </button>
+
+        <!-- BAD: Hidden content without aria-hidden -->
+        <div class="hidden-content">
+            <h2>Important Hidden Content</h2>
+            <p>This important content is hidden but doesn't use aria-hidden properly.</p>
+        </div>
+
+        <!-- BAD: Custom form controls in divs -->
+        <div>
+            <h3>Custom Form Controls (Bad Implementation)</h3>
+            <div role="checkbox" onclick="toggleCheck()" style="cursor: pointer;">
+                ☐ Custom Checkbox
+            </div>
+            <div role="textbox" contenteditable="true" style="border: 1px solid #ccc; padding: 5px;">
+                Editable div instead of input
+            </div>
+        </div>
+
+        <!-- BAD: Positive tabindex -->
+        <div tabindex="5">This has positive tabindex - disrupts natural order</div>
+        <div tabindex="3">Another positive tabindex element</div>
+
+        <!-- GOOD: Proper semantic structure example -->
+        <article>
+            <header>
+                <h2>This is a Properly Structured Article</h2>
+                <time datetime="2024-01-15">January 15, 2024</time>
+            </header>
+            <p>This article demonstrates proper semantic HTML structure with appropriate elements.</p>
+            <section>
+                <h3>A Section Within the Article</h3>
+                <p>This section is properly nested within the article.</p>
+            </section>
+        </article>
+
+        <!-- GOOD: Proper figure -->
+        <figure>
+            <img src="https://via.placeholder.com/500x300" alt="Properly structured image" width="500" height="300">
+            <figcaption>This is a proper figure with caption</figcaption>
+        </figure>
+
+        <!-- GOOD: Proper form -->
+        <form>
+            <fieldset>
+                <legend>Properly Labeled Form</legend>
+                <label for="good-name">Name:</label>
+                <input type="text" id="good-name" name="name">
+                
+                <label for="good-email">Email:</label>
+                <input type="email" id="good-email" name="email">
+                
+                <button type="submit">Proper Submit Button</button>
+            </fieldset>
+        </form>
+
+        <!-- GOOD: Proper address -->
+        <address>
+            <h3>Proper Contact Information</h3>
+            456 Semantic Street<br>
+            Web Standards City, HTML 54321<br>
+            <a href="tel:+15551234567">(555) 123-4567</a><br>
+            <a href="mailto:semantic@example.com">semantic@example.com</a>
+        </address>
+    </div>
+
+    <!-- Missing footer - another issue -->
+
+    <script>
+        function submitForm() {
+            alert('Form submitted (but this should be a real button!)');
+        }
+
+        function toggleCheck() {
+            alert('Checkbox toggled (but should use real checkbox!)');
+        }
+
+        // BAD: Adding click handlers to divs via JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const divs = document.querySelectorAll('div');
+            divs.forEach(div => {
+                if (div.textContent.includes('Click')) {
+                    div.addEventListener('click', function() {
+                        console.log('Div clicked - should be button!');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
